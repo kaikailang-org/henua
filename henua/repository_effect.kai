@@ -126,7 +126,7 @@ pub effect Repository[a, i] {
 # The row variable `e` carries whatever OTHER effects `body` performs
 # (logging, clock, the domain's own effects); `with_in_memory`
 # discharges only `Repository[a, i]` and passes `e` through unchanged.
-pub fn with_in_memory[a, i, r, e](body: () -> r / Repository[a, i] + e) : r / e = run_with_store(map.empty(), body)
+pub fn with_in_memory[a, i: Eq + Ord, r, e](body: () -> r / Repository[a, i] + e) : r / e = run_with_store(map.empty(), body)
 
 # `with_in_memory_seeded(entries, body)` is the same adapter started
 # from a non-empty store — useful for tests and fixtures that want a
@@ -135,7 +135,7 @@ pub fn with_in_memory[a, i, r, e](body: () -> r / Repository[a, i] + e) : r / e 
 # caller can build it with `repository.make_in_memory()` +
 # `repository.save` and hand the resulting `entries` field in, or
 # build a `Map` directly.
-pub fn with_in_memory_seeded[a, i, r, e](seed: Map[i, a], body: () -> r / Repository[a, i] + e) : r / e = run_with_store(seed, body)
+pub fn with_in_memory_seeded[a, i: Eq + Ord, r, e](seed: Map[i, a], body: () -> r / Repository[a, i] + e) : r / e = run_with_store(seed, body)
 
 # Internal: the shared handler installation. Holds the store in a
 # handler-local cell and routes each op through the reused Map logic.

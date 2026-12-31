@@ -88,7 +88,7 @@ pub fn make_in_memory() : InMemoryRepository[a, i] = InMemoryRepository { entrie
 # uniform with future adapters whose `save` can genuinely fail
 # (e.g. Postgres unique-constraint violation surfaces as
 # `Err(Conflict(...))`).
-pub fn save(repo: InMemoryRepository[a, i], id: i, entity: a) : Result[InMemoryRepository[a, i], RepositoryError] = Ok(InMemoryRepository { entries: map.put(repo.entries, id, entity) })
+pub fn save[a, i: Eq + Ord](repo: InMemoryRepository[a, i], id: i, entity: a) : Result[InMemoryRepository[a, i], RepositoryError] = Ok(InMemoryRepository { entries: map.put(repo.entries, id, entity) })
 
 # Look up an entity by id. Three outcomes:
 #
@@ -104,7 +104,7 @@ pub fn save(repo: InMemoryRepository[a, i], id: i, entity: a) : Result[InMemoryR
 # to a domain error (`AccountNotKnown`) rather than treat it as an
 # infrastructure failure. Keeping them separate at this layer
 # leaves that decision to the caller.
-pub fn find(repo: InMemoryRepository[a, i], id: i) : Result[Option[a], RepositoryError] = Ok(map.get(repo.entries, id))
+pub fn find[a, i: Eq + Ord](repo: InMemoryRepository[a, i], id: i) : Result[Option[a], RepositoryError] = Ok(map.get(repo.entries, id))
 
 # Remove an entity by id. Returns a new repository with the
 # entity gone. If the id was not present, returns
@@ -113,7 +113,7 @@ pub fn find(repo: InMemoryRepository[a, i], id: i) : Result[Option[a], Repositor
 # a logic bug or a stale reference). Callers that want a
 # tolerant delete should `match` on the error and ignore
 # `NotFound`.
-pub fn delete(repo: InMemoryRepository[a, i], id: i) : Result[InMemoryRepository[a, i], RepositoryError] = if map.contains(repo.entries, id) {
+pub fn delete[a, i: Eq + Ord](repo: InMemoryRepository[a, i], id: i) : Result[InMemoryRepository[a, i], RepositoryError] = if map.contains(repo.entries, id) {
   Ok(InMemoryRepository { entries: map.remove(repo.entries, id) })
 } else {
   Err(NotFound)
