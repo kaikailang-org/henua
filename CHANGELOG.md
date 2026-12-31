@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project versions track Semantic Versioning loosely while
 the surface is pre-1.0 (every release may break shape).
 
+## [0.7.1] - 2026-12-31
+
+### Fixed
+
+- **henua builds with kaikai 0.215.** That compiler asks an exported
+  function to state the constraints of its type parameters. The
+  in-memory repository's `save`, `find` and `delete`, and the handlers
+  `with_in_memory` and `with_in_memory_seeded`, now say that the id
+  type is `Eq + Ord`, which they always needed. Nothing changes for a
+  caller.
+
 ## [0.7.0] - 2026-11-25
 
 ### Changed
